@@ -25,8 +25,10 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: P): Promise<Metadata> {
   const { slug } = await params;
   const a = getArea(slug)!;
+    const base = `Doctor Visit at Home in ${a.name}, Mumbai`;
+  const full = `${base} | Visiting Medics`;
   return {
-    title: `Doctor Visit at Home in ${a.name}, Mumbai | Visiting Medics`,
+    title: { absolute: full.length <= 65 ? full : base },
     description: `Doctor home visit, home nursing, elderly care and IV injection at home in ${a.name}, Mumbai. Call ${PHONE} or WhatsApp to book.`,
     alternates: { canonical: `${SITE}/areas/${a.slug}` },
   };
